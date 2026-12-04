@@ -44,7 +44,7 @@ html,body,#root{margin:0;min-height:100%}.ed{--bg:#faf6f1;--card:#fffdfc;--ink:#
       function pump(){ return reader.read().then(function(res){
         if(res.done){ var all=new Uint8Array(got),off=0,i; for(i=0;i<chunks.length;i++){all.set(chunks[i],off);off+=chunks[i].length;} var s='',CH=8192; for(i=0;i<all.length;i+=CH){ s+=String.fromCharCode.apply(null,all.subarray(i,i+CH)); } return s; }
         chunks.push(res.value); got+=res.value.length;
-        msg.textContent='جاري تحميل المنصة… '+(total?Math.round(got/total*100)+'%':((got/1024|0)+' كيلوبايت'));
+        msg.textContent='جاري تحميل المنصة… '+((total&&got<=total)?(Math.round(got/total*100)+'%'):((got/1024|0)+' كيلوبايت'));
         return pump();
       }); }
       return pump();
